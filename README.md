@@ -1,6 +1,6 @@
 # BB(6) #299 · Machine 106785
 
-**Computational result — non-halting from blank in state A.** The C++ replay checks a path from blank and a repeatable return. Rocq verifies the general argument and two short samples. **The two full-length calculations still need kernel verification.** This repository makes no claim of official removal from the holdout list.
+**Computational result — non-halting from blank in state A.** The C++ replay checks a path from blank and a repeatable return. Rocq verifies the general argument, two short samples and the final 3,197 trips from a specified input. **The two full-length calculations still need kernel verification.** This repository makes no claim of official removal from the holdout list.
 
 ```text
 1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC
@@ -24,7 +24,7 @@ For a faster wall-clock check, run `bash verify.sh prefix` and `bash verify.sh l
 
 | Command | What it checks |
 |---|---|
-| `bash verify.sh quick` | Python 3 and C++ compare inputs, check both 4,096-trip samples, reject a shortened edge and test the tile interpreter against literal steps. |
+| `bash verify.sh quick` | Python 3 and C++ compare inputs, check the first 4,096 trips of each run and the last 3,197 trips from a specified input, reject a shortened edge and test the tile interpreter against literal steps. |
 | `bash verify.sh prefix` | [From blank](check/reachcheck.cpp), enter the first stream at step 10,006,816 and reach the specified 646 bits after 1,073,741,824 trips. |
 | `bash verify.sh loop` | [With only the edge supplied](check/isolate.cpp), complete 607,067,261 more trips without consulting hidden data and reproduce the same edge. |
 | `bash verify.sh rocq` | Rebuild the [Rocq files](proof) and recheck them with `coqchk`. Tested with Coq 8.20.1. The conclusion has two explicit premises. |
@@ -56,6 +56,8 @@ closes_edge edge646 = true ->
 ```
 
 [`replay_sound`](proof/Witness299.v) proves the same statement for any supplied word. The two premises above are computations in Rocq. The [kernel transcript](verification/rocq.txt) covers the blank-tape setup, the unbounded stream rule, the soundness of the checker and the first 4,096 visits of each calculation. The C++ programs evaluated the long runs separately. The kernel does not import their answers. A closed assumptions report for an implication leaves its premises to be proved.
+
+[Links299.v](proof/Links299.v) gives another way to finish. Both runs have the same [597-cell input](check/gate597.bits) 3,197 trips before their recorded ends. Rocq checks the whole path from that input to the 646-cell edge, for every allowed hidden continuation. The two paths **into** the 597-cell input still need formal verification. See the [split calculation](ARGUMENT.md#6-checking-the-common-ending).
 
 The optional [BusyCoq bridge](busycoq/README.md) derives the same implication for the upstream blank-tape definition and checks the transition table. [Its transcript](verification/busycoq.txt) shows both outstanding premises.
 

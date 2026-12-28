@@ -1,12 +1,54 @@
 The Coq Proof Assistant, version 8.20.1
 compiled with OCaml 4.14.2
-Warning: verify/BigInt was previously
-bound to BusyCoq.BigInt; it is remapped to BigInt
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Finished transaction in 2.344 secs (2.329u,0.006s) (successful)
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Finished transaction in 5.031 secs (4.978u,0.037s) (successful)
+Finished transaction in 4.676 secs (4.539u,0.027s) (successful)
+Closed under the global context
+Finished transaction in 6.88 secs (6.828u,0.025s) (successful)
+Finished transaction in 4.611 secs (4.517u,0.024s) (successful)
+Closed under the global context
+Finished transaction in 4.098 secs (4.019u,0.051s) (successful)
+Finished transaction in 3.639 secs (3.549u,0.018s) (successful)
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Warning:
+verify/BigInt
+was previously bound to BusyCoq.BigInt; it is remapped to BigInt
 [overriding-logical-loadpath,filesystem,default]
 Closed under the global context
 Closed under the global context
-Warning: verify/BigInt was previously
-bound to BusyCoq.BigInt; it is remapped to BigInt
+Warning:
+verify/BigInt
+was previously bound to BusyCoq.BigInt; it is remapped to BigInt
 [overriding-logical-loadpath,filesystem,default]
 M106785.tm =
 TM_from_str "1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC"
@@ -17,9 +59,13 @@ M106785.nonhalt_if
 M106785.subtree_if
      : reaches_edge edge646 = true ->
        closes_edge edge646 = true -> BE.subtree_known M106785.tm
+M106785.links_if
+     : connects299 initial299 gate299 ->
+       connects299 edge299 gate299 -> ~ BI.halts M106785.tm BI.c0
 Closed under the global context
 Closed under the global context
 Closed under the global context
-Warning: verify/BigInt was previously
-         bound to BusyCoq.BigInt; it is remapped to BigInt
+Closed under the global context
+Warning: verify/BigInt
+         was previously bound to BusyCoq.BigInt; it is remapped to BigInt
 PASS  conditional BusyCoq goal

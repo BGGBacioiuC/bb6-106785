@@ -34,7 +34,7 @@ Building Stream299.v
 Closed under the global context
 
 Building Reach299.v
-Finished transaction in 2.937 secs (2.629u,0.01s) (successful)
+Finished transaction in 2.365 secs (2.346u,0.007s) (successful)
 Closed under the global context
 Closed under the global context
 Closed under the global context
@@ -51,11 +51,20 @@ Closed under the global context
 
 Building Candidate299.v
 Closed under the global context
-Finished transaction in 6.584 secs (5.567u,0.068s) (successful)
-Finished transaction in 6.249 secs (5.072u,0.041s) (successful)
+Finished transaction in 5.024 secs (4.973u,0.034s) (successful)
+Finished transaction in 4.557 secs (4.527u,0.014s) (successful)
 Closed under the global context
-Finished transaction in 9.131 secs (7.621u,0.052s) (successful)
-Finished transaction in 5.499 secs (5.011u,0.025s) (successful)
+Finished transaction in 6.923 secs (6.823u,0.021s) (successful)
+Finished transaction in 4.533 secs (4.504u,0.015s) (successful)
+Closed under the global context
+
+Building Links299.v
+Finished transaction in 3.998 secs (3.971u,0.025s) (successful)
+Finished transaction in 3.542 secs (3.525u,0.007s) (successful)
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
 Closed under the global context
 tm299 = parse "1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC"
      : Table
@@ -107,10 +116,21 @@ loop_sample
                   |}))) = true
 prefix_sample
      : matches299 prefix4096 (block299 (Some (start initial299))) = true
+tail_progress299
+     : forall c : Config,
+       Frames299.StreamFrame.covers gate299 c ->
+       exists d : Config,
+         progress tm299 c d /\ Frames299.StreamFrame.covers edge299 d
+links_criterion299
+     : connects299 initial299 gate299 ->
+       connects299 edge299 gate299 -> ~ halts tm299
+split_criterion299
+     : segment299 initial299 gate597 262143 899 = true ->
+       segment299 edge299 gate597 148209 0 = true -> ~ halts tm299
 Closed under the global context
 Closed under the global context
 Closed under the global context
 Closed under the global context
 Closed under the global context
-Checking Candidate299 and its dependencies with coqchk using VM evaluation
-PASS  Checked boot, stream rule, replay criterion and two 4096-visit samples. Full-length equalities remain unchecked by Rocq.
+Checking Links299 and its dependencies with coqchk using VM evaluation
+PASS  Checked boot, stream rule, replay criteria, two 4096-visit samples and the shared 3197-trip tail. Full-length equalities remain unchecked by Rocq.

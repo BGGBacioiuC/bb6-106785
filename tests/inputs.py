@@ -52,5 +52,9 @@ for which, field in enumerate(("bits", "move", "next")):
             require(values[j] == (int(rule[0]), 1 if rule[1]=="R" else -1, ord(rule[2])-65)[which],
                     "literal boot table differs at row "+str(j))
 require(262144*4096 == 1073741824 and 148209*4096+3197 == 607067261, "batch lengths")
+gate = text("check/gate597.bits").strip()
+require(len(gate)==597 and set(gate) <= set("01"), "597-bit word")
+require(bits("gate597", text("proof/Links299.v"))[::-1] == gate, "shared tail input")
+require(262143*4096 + 899 + 3197 == 1073741824, "prefix split")
 require(493171728+720962794 == 2*607067261, "displacements")
-print("PASS  Table, boot rules, stream ending, 646-bit edge and counts agree")
+print("PASS  Table, boot rules, stream ending, 646-bit edge, 597-bit tail input and counts agree")

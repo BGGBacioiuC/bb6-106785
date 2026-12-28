@@ -12,7 +12,7 @@ trap 'rm -rf "$tmp"' EXIT
 unset COQPATH
 cd "$tmp"
 coqc --version
-for module in Pumping Tape Rules Return Code Stream299 Reach299 Frames299 Cut299 Trip299 Witness299 Candidate299; do
+for module in Pumping Tape Rules Return Code Stream299 Reach299 Frames299 Cut299 Trip299 Witness299 Candidate299 Links299; do
     cp "$root/../proof/$module.v" .
     coqc -q "$module.v"
 done

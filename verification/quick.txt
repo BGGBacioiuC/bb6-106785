@@ -1,5 +1,6 @@
-PASS  Table, boot rules, stream ending, 646-bit edge and counts agree
+PASS  Table, boot rules, stream ending, 646-bit edge, 597-bit tail input and counts agree
 PASS  reachcheck matches the 4096-visit Rocq sample
 PASS  isolate matches the 4096-visit Rocq sample
 PASS  Removing the outer cell triggers the unknown-left guard
+PASS  597 cells suffice for the last 3197 trips to the 646-cell edge
 PASS  609824 differential comparisons against literal steps

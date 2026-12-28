@@ -66,3 +66,16 @@ The gains also agree geometrically. In one return the cut moves 493,171,728 cell
 ## 5. What remains to formalize
 
 The C++ programs and Rocq definitions are separate implementations. The C++ replay uses large rolling buffers. The formal evaluator weakens the context every 4,096 trips, keeping at most 8,192 left cells and 256 complete groups. It uses 262,144 batches for the prefix and 148,209 batches plus 3,197 trips for the return. The finite computations `reaches_edge edge646` and `closes_edge edge646` need to be discharged in the kernel for an unconditional Rocq result. The [BusyCoq bridge](busycoq/README.md) carries this conditional statement into BusyCoq’s blank-tape model. Both premises remain explicit there too.
+
+## 6. Checking the common ending
+
+The calculation admits another split. In both traces, 3,197 trips before the end, the head is in C with the same [597 cells](check/gate597.bits) immediately to the left. No explicit right tokens are needed to check the remaining trips.
+
+| Path | Trips to the 597 cells | Final trips | Total |
+|---|---:|---:|---:|
+| From the initial C entry | 1,073,738,627 | 3,197 | 1,073,741,824 |
+| From the isolated 646 cells | 607,064,064 | 3,197 | 607,067,261 |
+
+In [Links299.v](proof/Links299.v), `tail_progress299` proves that every configuration matching that 597-cell input makes positive progress to the 646-cell edge. It uses no premise about the earlier run. The two unverified parts are now a path from the initial entry to the 597 cells and a path from the 646 cells to the 597 cells. This gives an alternative sufficient condition for non-halting.
+
+To check distinct parts separately, prove `connects299 a b` for each pair of successive frames. Such a proof must cover **every** hidden continuation of its input. The output of one proof must satisfy the exact input required by the next. The lemma `compose299` joins consecutive proofs. This lets an independently checked segment supply a part of either path. A recorded intermediate state alone cannot establish a connection.
