@@ -1,0 +1,12 @@
+*.vo
+*.vos
+*.vok
+*.glob
+.*.aux
+.lia.cache
+.coq-native/
+__pycache__/
+.DS_Store
+/build/
+*.log
+*.states

@@ -1,0 +1,25 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 4.14.2
+Warning: verify/BigInt was previously
+bound to BusyCoq.BigInt; it is remapped to BigInt
+[overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Warning: verify/BigInt was previously
+bound to BusyCoq.BigInt; it is remapped to BigInt
+[overriding-logical-loadpath,filesystem,default]
+M106785.tm =
+TM_from_str "1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC"
+     : TM.TM
+M106785.nonhalt_if
+     : reaches_edge edge646 = true ->
+       closes_edge edge646 = true -> ~ BI.halts M106785.tm BI.c0
+M106785.subtree_if
+     : reaches_edge edge646 = true ->
+       closes_edge edge646 = true -> BE.subtree_known M106785.tm
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Warning: verify/BigInt was previously
+         bound to BusyCoq.BigInt; it is remapped to BigInt
+PASS  conditional BusyCoq goal

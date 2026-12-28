@@ -1,0 +1,5 @@
+PASS  Table, boot rules, stream ending, 646-bit edge and counts agree
+PASS  reachcheck matches the 4096-visit Rocq sample
+PASS  isolate matches the 4096-visit Rocq sample
+PASS  Removing the outer cell triggers the unknown-left guard
+PASS  609824 differential comparisons against literal steps

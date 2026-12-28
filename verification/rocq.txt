@@ -1,0 +1,116 @@
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 4.14.2
+
+Building Pumping.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+Building Tape.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+Building Rules.v
+Closed under the global context
+Closed under the global context
+
+Building Return.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+Building Code.v
+Closed under the global context
+
+Building Stream299.v
+Closed under the global context
+
+Building Reach299.v
+Finished transaction in 2.937 secs (2.629u,0.01s) (successful)
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+Building Frames299.v
+
+Building Cut299.v
+
+Building Trip299.v
+Closed under the global context
+
+Building Witness299.v
+Closed under the global context
+
+Building Candidate299.v
+Closed under the global context
+Finished transaction in 6.584 secs (5.567u,0.068s) (successful)
+Finished transaction in 6.249 secs (5.072u,0.041s) (successful)
+Closed under the global context
+Finished transaction in 9.131 secs (7.621u,0.052s) (successful)
+Finished transaction in 5.499 secs (5.011u,0.025s) (successful)
+Closed under the global context
+tm299 = parse "1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC"
+     : Table
+shifted_round
+     : forall ws : list Piece,
+       ends Z ws = Z ->
+       Walk tm299 nil 2 (encode ws ++ last_word ++ false :: false :: nil) 3
+         ((true :: false :: nil) ++ encode ws ++ last_word)
+         (total ws + 1131)
+visit299
+     : forall (l : Side) (ws : list Piece),
+       ends Z ws = Z ->
+       run tm299 (total ws + 1131)
+         {| control := 2; lhs := l; rhs := stream ws |} =
+       Some (atL 3 l (putall (true :: false :: nil) (stream ws)))
+boot299
+     : exists l : Side,
+         run tm299 (816 + N.to_nat 10006 * 1000) blank =
+         Some {| control := 2; lhs := l; rhs := stream nil |}
+first_visit299
+     : exists l : Side,
+         reach tm299 blank {| control := 2; lhs := l; rhs := stream nil |} /\
+         progress tm299 {| control := 2; lhs := l; rhs := stream nil |}
+           (atL 3 l (putall (true :: false :: nil) (stream nil)))
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+next_ok
+     : forall (gap : nat) (f g : Frames299.StreamFrame.Frame)
+         (a : Side) (b : Frames299.StreamFrame.Cache)
+         (last : nat),
+       next299 gap f = Some (g, last) ->
+       progress tm299 (Free f a b) (Free g a b)
+replay_sound
+     : forall edge : Side,
+       reaches_edge edge = true -> closes_edge edge = true -> ~ halts tm299
+candidate_criterion
+     : reaches_edge edge646 = true ->
+       closes_edge edge646 = true -> ~ halts tm299
+loop_sample
+     : matches299 loop4096
+         (block299
+            (Some
+               (start
+                  {|
+                    Frames299.StreamFrame.west := edge646;
+                    Frames299.StreamFrame.east := nil
+                  |}))) = true
+prefix_sample
+     : matches299 prefix4096 (block299 (Some (start initial299))) = true
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Checking Candidate299 and its dependencies with coqchk using VM evaluation
+PASS  Checked boot, stream rule, replay criterion and two 4096-visit samples. Full-length equalities remain unchecked by Rocq.
