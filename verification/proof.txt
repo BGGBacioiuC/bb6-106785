@@ -1,0 +1,92 @@
+BB(6) 106785 | blank tape, state A
+BusyCoq 88c1f482e40477cbe17c6584b216440f6ae2b7c6
+The Coq Proof Assistant, version 8.20.1
+compiled with OCaml 4.14.2
+
+Source set: certificate/SHA256SUMS
+Build flags: coqc -q -Q . BusyCoq -Q BigInt BigInt
+Segments: all 26 long coqc runs exited 0. See segments.tsv.
+The 8,915-trip first segment is checked in BB6Stream.v.
+The two audits below are separate modules in this repository.
+Separate coqchk replay of the full certificate was still running at this snapshot.
+
+Selected coqc output (load-path remapping warnings omitted)
+
+BB6Stream.v
+Axioms:
+PArray.set :
+  forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+PArray.array : Type -> Type
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+
+Statement106785.v
+M106785.nonhalt
+     : ~ halts M106785.tm c0
+every_entry
+     : forall (q : state) (s : sym), M106785.tm (q, s) = literal (q, s)
+initial_tape
+     : c0 = (A, (0inf%sym, 0%sym, 0inf%sym))
+edge_size
+     : Datatypes.length (Stream106785.flat Stream106785.w03) = 288
+from_blank
+     : ~
+       halts (TM_from_str "1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC")
+         (A, (0inf%sym, 0%sym, 0inf%sym))
+Axioms:
+PArray.set :
+  forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+PArray.array : Type -> Type
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+
+Stage106785.v
+position
+     : nth 287 final_holdouts "" = code
+size_before
+     : Datatypes.length final_holdouts = 449
+size_after
+     : Datatypes.length remaining = 448
+increment_untouched
+     : filter keep stage3_increment = stage3_increment
+solved
+     : need code
+apply_stage2
+     : (IncrementDecided -> FinalCorrect) ->
+       IncrementDecided -> Correct remaining
+Axioms:
+PArray.set :
+  forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+PArray.array : Type -> Type
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Axioms:
+PArray.set :
+  forall A : Type, PArray.array A -> PrimInt63.int -> A -> PArray.array A
+PArray.make : forall A : Type, PrimInt63.int -> A -> PArray.array A
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+PArray.array : Type -> Type
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int

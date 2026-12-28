@@ -1,5 +1,7 @@
 # Why the return can be repeated
 
+> This page describes the earlier 646-cell experiment. See the [complete 288-cell BusyCoq proof](certificate/README.md) for the unconditional theorem.
+
 ## 1. Machine and coordinate convention
 
 We start with state A at cell 0 on a two-way infinite binary tape of zeros. A transition gives the symbol to write, direction, and next state. A dash denotes an undefined transition. A trip is a whole visit to the compressed stream followed by ordinary work until the next designated C entry. Trip 0 is the entry at raw step 10,006,816.

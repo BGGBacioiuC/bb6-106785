@@ -1,3 +1,5 @@
+PASS  First 8915 trips matched. Flipping one target bit was rejected.
+PASS  65536 trips ran with 288 cells. With 228 cells the left guard fired.
 PASS  Table, boot rules, stream ending, 646-bit edge, 597-bit tail input and counts agree
 PASS  reachcheck matches the 4096-visit Rocq sample
 PASS  isolate matches the 4096-visit Rocq sample

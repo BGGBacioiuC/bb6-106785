@@ -1,5 +1,7 @@
 # Check the BusyCoq statement
 
+> This page describes the earlier 646-cell experiment. See the [complete 288-cell BusyCoq proof](../certificate/README.md) for the unconditional theorem.
+
 The optional [bridge](BusyBridge.v) translates the standalone model to BusyCoq. [M106785.v](M106785.v) checks the literal table and derives the following two conditional theorems.
 
 * `M106785.nonhalt_if` concludes `~ BI.halts M106785.tm BI.c0`.
