@@ -1,6 +1,6 @@
 # BB(6) #299 · Machine 106785
 
-**Non-halting from a blank tape in state A.** The [Rocq theorem](certificate/BB6Stream.v) proves `M106785.nonhalt : ~ halts M106785.tm c0` with no remaining hypotheses.
+**Non-halting from a blank tape in state A.** The [Rocq theorem](certificate/BB6Stream.v) proves `M106785.nonhalt : ~ halts M106785.tm c0` with no remaining hypotheses. [BusyCoq PR #169](https://github.com/ccz181078/busycoq/pull/169) contains the same proof.
 
 ```text
 1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC
